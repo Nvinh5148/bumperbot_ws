@@ -1,0 +1,9 @@
+. install/setup.bash
+
+ros2 launch bumperbot_bringup simulated_robot.launch.py ( T1 ) 
+
+ros2 run bumperbot_localization odometry_motion_model --ros-args -p alpha1:=0.0 ( T2 ) 
+
+ros2 run twist_stamper twist_stamper --ros-args -r cmd_vel_in:=/cmd_vel -r cmd_vel_out:=/bumperbot_controller/cmd_vel (T3)
+
+ros2 run teleop_twist_keyboard teleop_twist_keyboard ( T4 ) 
